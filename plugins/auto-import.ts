@@ -14,7 +14,10 @@ export default AutoImport({
     'pinia',
     'vue-i18n',
     unheadVueComposablesImports,
-    { from: 'await-to-js', imports: ['to'] },
+    {
+      from: 'await-to-js',
+      imports: ['to'],
+    },
   ],
   dirs: ['src/composables', 'src/stores'],
   dtsMode: 'overwrite',

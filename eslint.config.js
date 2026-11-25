@@ -5,9 +5,13 @@ export default antfu({
   formatters: true,
   vue: {
     overrides: {
-      'vue/component-name-in-template-casing': ['error', 'PascalCase', {
-        registeredComponentsOnly: false,
-      }],
+      'vue/component-name-in-template-casing': [
+        'error',
+        'PascalCase',
+        {
+          registeredComponentsOnly: false,
+        },
+      ],
     },
   },
   rules: {

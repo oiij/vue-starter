@@ -1,4 +1,5 @@
 <script setup lang='ts'>
+import { toast } from '@yusufceng1z/ding'
 import { useRequest } from 'vue-hooks-plus'
 import Foo from '~/components/Foo'
 import { post } from '~/utils/http'
@@ -26,6 +27,9 @@ const { data } = useRequest(() => post('/hello'), {
     <span>Hello!</span>
     <span>{{ data }}</span>
     <Foo />
+    <button @click="() => toast.success('hello')">
+      点击我
+    </button>
   </div>
 </template>
 

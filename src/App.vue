@@ -30,6 +30,7 @@ useHead({
       </Transition>
     </RouterView>
     <NotivueProvider />
+    <DingToasterProvider />
   </NConfigProviders>
 </template>
 
