@@ -3,9 +3,7 @@
     "MENU": {
       "HOME": "Home",
       "SETTING": "Setting",
-      "ABOUT": "About",
-      "SUB": "Sub",
-      "SUB-PAGE": "Sub Page"
+      "ABOUT": "About"
     },
     "theme-color": "Theme Color",
     "color-mode": "Color Mode",

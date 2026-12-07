@@ -1,5 +1,5 @@
 import { useNaiveTheme } from '@oiij/naive-ui'
-import { useBoolean, useTheme } from '@oiij/use'
+import { useTheme } from '@oiij/use'
 import { acceptHMRUpdate, defineStore } from 'pinia'
 import { autoI18n } from '~/modules/i18n'
 
@@ -12,7 +12,6 @@ export const useAppStore = defineStore(
       darkMode: isDark,
       language: locale,
     })
-    const { value: collapsed, toggle: toggleCollapsed } = useBoolean(false)
     const transitionName = ref('fade')
     const reloadFlag = ref(false)
     async function reload(delay = 300) {
@@ -37,8 +36,6 @@ export const useAppStore = defineStore(
       theme,
       themeOverrides,
       naiveLocal,
-      collapsed,
-      toggleCollapsed,
       transitionName,
       reloadFlag,
       reload,

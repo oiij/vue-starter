@@ -59,20 +59,6 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | never
     >,
-    '/sub-page/': RouteRecordInfo<
-      '/sub-page/',
-      '/sub-page',
-      Record<never, never>,
-      Record<never, never>,
-      | never
-    >,
-    '/sub-page/the-second': RouteRecordInfo<
-      '/sub-page/the-second',
-      '/sub-page/the-second',
-      Record<never, never>,
-      Record<never, never>,
-      | never
-    >,
   }
 
   /**
@@ -113,22 +99,6 @@ declare module 'vue-router/auto-routes' {
     'src/pages/03-setting.vue': {
       routes:
         | '/setting'
-      views:
-        | never
-      pathParamNames:
-        | never
-    }
-    'src/pages/04_sub-page/index.vue': {
-      routes:
-        | '/sub-page/'
-      views:
-        | never
-      pathParamNames:
-        | never
-    }
-    'src/pages/04_sub-page/the-second.vue': {
-      routes:
-        | '/sub-page/the-second'
       views:
         | never
       pathParamNames:

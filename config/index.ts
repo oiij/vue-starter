@@ -1,5 +1,5 @@
-export const APP_NAME = 'Vue3-Admin-Starter'
-export const APP_DESCRIPTION = 'Vue3 Quick Launch Template'
+export const APP_NAME = 'Vue Starter'
+export const APP_DESCRIPTION = 'Vue 3 快速启动模板'
 export const API_BASE_PREFIX = '/api'
 export const DEV_PORT = 5678
 export const SERVER_PORT = 5633

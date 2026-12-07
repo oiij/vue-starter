@@ -14,7 +14,7 @@ definePage({
 </script>
 
 <template>
-  <div class="p-10">
+  <div class="mx-auto p-6 max-w-4xl md:p-10">
     <README />
   </div>
 </template>

@@ -1,344 +1,317 @@
-# Vue3 Starter Simple
+<div align="center">
 
-<div align="center" style="display:flex;justify-content: center;">
+# Vue Starter
 
-[![Vue.js](https://img.shields.io/badge/Vue.js-3.5.34-4FC08D?style=flat&logo=vue.js&logoColor=white)](https://vuejs.org/)
-[![Vite](https://img.shields.io/badge/Vite-8.0.11-646CFF?style=flat&logo=vite&logoColor=white)](https://vitejs.dev/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-6.0.3-3178C6?style=flat&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Pinia](https://img.shields.io/badge/Pinia-3.0.4-FFD859?style=flat&logo=pinia&logoColor=white)](https://pinia.vuejs.org/)
-[![UnoCSS](https://img.shields.io/badge/UnoCSS-66.6.8-4B5563?style=flat&logo=unocss&logoColor=white)](https://unocss.dev/)
-[![Naive UI](https://img.shields.io/badge/Naive_UI-2.44.1-5396EF?style=flat&logoColor=white)](https://www.naiveui.com/)
-[![Vue Router](https://img.shields.io/badge/Vue_Router-5.0.6-4FC08D?style=flat&logoColor=white)](https://router.vuejs.org/)
-[![Vitest](https://img.shields.io/badge/Vitest-4.1.5-6E9F18?style=flat&logo=vitest&logoColor=white)](https://vitest.dev/)
-[![ESLint](https://img.shields.io/badge/ESLint-10.3.0-4B32C3?style=flat&logo=eslint&logoColor=white)](https://eslint.org/)
-[![pnpm](https://img.shields.io/badge/pnpm-latest-F69220?style=flat&logo=pnpm&logoColor=white)](https://pnpm.io/)
-[![License](https://img.shields.io/badge/license-MIT-green?style=flat)](https://github.com/oiij/vue-starte/blob/main/LICENSE)
+<p>Vue 3 + Vite + TypeScript 的开箱即用启动模板</p>
 
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat)](https://github.com/oiij/vue-starte/pulls)
-[![GitHub stars](https://img.shields.io/github/stars/oiij/vue-starte?style=flat&logo=github)](https://github.com/oiij/vue-starte/stargazers)
-[![GitHub forks](https://img.shields.io/github/forks/oiij/vue-starte?style=flat&logo=github)](https://github.com/oiij/vue-starte/network/members)
-[![GitHub issues](https://img.shields.io/github/issues/oiij/vue-starte?style=flat&logo=github)](https://github.com/oiij/vue-starte/issues)
-[![GitHub last commit](https://img.shields.io/github/last-commit/oiij/vue-starte?style=flat&logo=github)](https://github.com/oiij/vue-starte/commits/main)
+<a href="https://vuejs.org/"><img src="https://img.shields.io/badge/Vue-3.5-4FC08D?logo=vue.js&logoColor=white" alt="Vue" /></a>
+<a href="https://vite.dev/"><img src="https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white" alt="Vite" /></a>
+<a href="https://www.typescriptlang.org/"><img src="https://img.shields.io/badge/TypeScript-6-3178C6?logo=typescript&logoColor=white" alt="TypeScript" /></a>
+<a href="https://unocss.dev/"><img src="https://img.shields.io/badge/UnoCSS-66-4B5563?logo=unocss&logoColor=white" alt="UnoCSS" /></a>
+<a href="https://www.naiveui.com/"><img src="https://img.shields.io/badge/Naive_UI-2-5396EF" alt="Naive UI" /></a>
+<a href="https://www.shadcn-vue.com/"><img src="https://img.shields.io/badge/shadcn--vue-latest-000000" alt="shadcn-vue" /></a>
+<a href="https://pinia.vuejs.org/"><img src="https://img.shields.io/badge/Pinia-4-FFD859?logo=pinia&logoColor=black" alt="Pinia" /></a>
+<a href="https://vitest.dev/"><img src="https://img.shields.io/badge/Vitest-5-6E9F18?logo=vitest&logoColor=white" alt="Vitest" /></a>
+<a href="https://pnpm.io/"><img src="https://img.shields.io/badge/pnpm-10-F69220?logo=pnpm&logoColor=white" alt="pnpm" /></a>
+<a href="https://github.com/oiij/vue-starter/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="License" /></a>
 
 </div>
 
-一个现代化的 Vue 3 + Vite + TypeScript 项目启动模板，集成了最佳实践和丰富的功能特性。
+---
+
+一个「拿来即用」的 Vue 3 项目模板：内置文件路由、自动导入、双 UI 方案、国际化、暗色主题、PWA 与 Nitro 服务端能力，让你把时间花在业务上，而不是配置上。
 
 ## ✨ 特性
 
-- 🚀 **Vue 3** - 最新的 Vue 3 Composition API
-- ⚡️ **Vite** - 快速的开发服务器和构建工具
-- 🎨 **UnoCSS** - 即时按需原子化 CSS 引擎
-- 📦 **Pinia** - 新一代状态管理库
-- 🛣 **Vue Router** - 官方路由管理器，支持类型化路由
-- 🌍 **Vue I18n** - 国际化支持
-- 💪 **TypeScript** - 类型安全
-- 🎭 **Naive UI** - 企业级 Vue 3 组件库
-- 📱 **PWA** - 渐进式 Web 应用支持
-- 🔥 **热更新** - 极速的 HMR
-- 🎯 **自动导入** - 组件和 API 自动导入
-- 📐 **ESLint** - 代码质量检查
-- 🎨 **Icons** - Iconify 图标集成
-- 🧪 **Vitest** - 快速的单元测试框架
-- 📝 **Markdown** - Markdown 作为组件支持
-- 🔄 **Git Hooks** - 代码提交前检查
-- 🎬 **动画** - 内置多种动画预设
-- 🔌 **插件系统** - 模块化的插件架构
-- 📦 **Nitro** - 轻量级服务器引擎（支持 Vercel 部署）
+- **文件路由**：`src/pages` 下的文件自动生成路由，支持 `definePage` 声明布局、标题、图标、缓存与父子结构。
+- **自动导入**：Vue / Vue Router / Pinia / VueUse / Vue I18n 等 API，以及 `composables`、`stores`、`components` 全量自动导入。
+- **双 UI 方案**：Naive UI 负责后台类组件，shadcn-vue（reka-ui）负责可自由定制的原子组件。
+- **UnoCSS**：Tailwind 兼容写法 + 属性化 + 图标 + 排版 + 动画预设，附带常用 shortcuts。
+- **主题与暗色模式**：跟随系统 / 浅色 / 深色三种模式，状态持久化，Naive UI 与 shadcn-vue 主题同步。
+- **国际化**：`vue-i18n` + `@oiij/auto-i18n`，语言自动识别与切换。
+- **请求封装**：基于 Axios 的 `get` / `post`，内置 NProgress 与错误提示。
+- **工程化**：ESLint（@antfu）、TypeScript 严格模式、Vitest、lint-staged、commitlint、cz-git。
+- **PWA 与部署**：离线缓存、更新提示、构建版本标记，Nitro 提供服务端与 API 能力。
+- **Markdown 即组件**：`.md` 文件可直接作为 Vue 组件导入（本页「关于」示例即渲染本 README）。
 
-## 📦 技术栈
+## 🧱 技术栈
 
-### 核心框架
-
-- Vue 3.5.34
-- Vite 8.0.11
-- TypeScript 6.0.3
-- Pinia 3.0.4
-- Vue Router 5.0.6
-
-### UI 组件库
-
-- Naive UI 2.44.1
-- @oiij/naive-ui 0.0.82
-
-### 样式方案
-
-- UnoCSS 66.6.8
-- UnoCSS 预设集合（animatecss、animations、extra、scrollbar、theme）
-- PostCSS + Less
-
-### 工具库
-
-- @vueuse/core 14.3.0
-- vue-hooks-plus 2.4.3
-- es-toolkit 1.46.1
-- axios 1.16.0
-- await-to-js 3.0.0
-- nanoid 5.1.11
-- colord 2.9.3
-- notivue 2.4.5
-
-### 开发工具
-
-- unplugin-auto-import - API 自动导入
-- unplugin-vue-components - 组件自动导入
-- unplugin-icons - 图标自动导入
-- unplugin-vue-markdown - Markdown 支持
-- vite-plugin-vue-layouts - 布局系统
-- vite-plugin-vue-devtools - Vue 开发者工具
-- @intlify/unplugin-vue-i18n - i18n 支持
-- vite-bundle-analyzer - 构建分析
-
-### 代码规范
-
-- ESLint 10 + @antfu/eslint-config
-- simple-git-hooks + lint-staged
-- commitlint + cz-git
+| 分类         | 技术                                                                          |
+| ------------ | ----------------------------------------------------------------------------- |
+| 核心         | Vue 3.5 · Vite 8 · TypeScript 6 · Vue Router 5 · Pinia 4                      |
+| UI           | Naive UI 2 · shadcn-vue（reka-ui）· @oiij/naive-ui                            |
+| 样式         | UnoCSS 66 · Less · PostCSS                                                    |
+| 国际化       | vue-i18n 11 · @oiij/auto-i18n                                                 |
+| 请求与工具   | Axios · @vueuse/core · es-toolkit · await-to-js · notivue · @yusufceng1z/ding |
+| 工程化       | ESLint 10 · Vitest 5 · simple-git-hooks · lint-staged · commitlint · cz-git   |
+| 构建与服务端 | Nitro · vite-plugin-pwa · vite-bundle-analyzer                                |
 
 ## 🚀 快速开始
 
-### 安装依赖
+环境要求：**Node.js >= 22**、**pnpm >= 10**（项目通过 `only-allow` 强制使用 pnpm）。
 
 ```bash
-# 使用 pnpm（推荐）
+# 安装依赖
 pnpm install
-```
 
-### 开发
-
-```bash
+# 启动开发服务器（http://localhost:5678）
 pnpm dev
-```
 
-访问 [http://localhost:5678](http://localhost:5678)
-
-### 构建
-
-```bash
+# 生产构建（类型检查 + 构建）
 pnpm build
-```
 
-### 预览
-
-```bash
+# 本地预览构建产物
 pnpm preview
 ```
 
-## 📜 脚本命令
+开发服务器会把 `/api` 代理到 `http://127.0.0.1:5633`，可在 `config/index.ts` 中调整端口与代理。
 
-```json
-{
-  "dev": "启动开发服务器（端口 5678）",
-  "build": "类型检查并构建生产版本",
-  "preview": "本地预览生产构建",
-  "lint": "代码检查",
-  "lint:fix": "自动修复代码问题",
-  "test": "运行测试",
-  "type:check": "TypeScript 类型检查",
-  "update:deps": "更新依赖",
-  "commit": "提交代码（带规范）",
-  "cz": "使用交互式提交",
-  "pull": "拉取最新代码",
-  "release": "发布版本"
-}
-```
+## 📁 目录结构
 
-## 📁 项目结构
-
-```
-vue-starte/
-├── config/                 # 应用配置常量
-│   └── index.ts           # 端口、API 前缀等配置
-├── plugins/                # Vite 插件配置
-│   ├── auto-import.ts     # 自动导入配置
-│   ├── components.ts      # 组件自动导入
-│   ├── markdown.ts        # Markdown 支持
-│   ├── pwa.ts            # PWA 配置
-│   ├── svg-component.ts  # SVG 组件
-│   ├── vue-i18n.ts       # 国际化
-│   └── vue-router.ts     # 路由
-├── public/                # 静态资源
-├── server/                # Nitro API 路由（Vercel 部署）
+```text
+vue-starter/
+├── .agents/                 # 项目规则与 AI 技能约定
+├── config/                  # 应用常量（端口、API 前缀、代理）
+├── plugins/                 # Vite 插件配置（自动导入、组件、路由、PWA 等）
+├── public/                  # 静态资源
+├── server/                  # Nitro API 路由
 ├── src/
-│   ├── assets/           # 资源文件
-│   ├── components/       # 组件（自动导入）
-│   ├── composables/      # 组合式函数（自动导入）
-│   ├── layouts/          # 布局组件
-│   ├── locales/          # 国际化文件
-│   ├── modules/          # 功能模块
-│   ├── pages/            # 页面（文件路由）
-│   ├── stores/           # 状态管理（自动导入）
-│   ├── test/             # 测试文件
-│   ├── utils/            # 工具函数
-│   ├── App.vue           # 根组件
-│   └── main.ts           # 入口文件
-├── .gitignore
-├── commitlint.config.js  # Commitlint 配置
-├── eslint.config.js      # ESLint 配置
-├── index.html            # HTML 模板
-├── nitro.config.ts       # Nitro 服务器配置
-├── package.json
-├── tsconfig.json         # TypeScript 配置
-├── uno.config.ts         # UnoCSS 配置
-├── vercel.json           # Vercel 部署配置
-├── vite.config.ts        # Vite 配置
-└── vitest.config.ts      # Vitest 配置
+│   ├── assets/              # 样式、图标、图片
+│   ├── components/          # 全局组件（自动导入）
+│   │   └── ui/              # shadcn-vue 组件
+│   ├── composables/         # 组合式函数（自动导入）
+│   ├── layouts/             # 布局组件（vite-plugin-vue-layouts）
+│   ├── lib/utils.ts         # cn 类名合并工具
+│   ├── locales/             # 国际化文案
+│   ├── modules/             # 应用模块注册（main.ts 中统一挂载）
+│   ├── pages/               # 文件路由页面
+│   ├── stores/              # Pinia stores（自动导入）
+│   ├── test/                # 单元测试
+│   ├── utils/               # 工具函数（http、图标渲染等）
+│   ├── App.vue              # 根组件
+│   └── main.ts              # 入口文件
+├── components.json          # shadcn-vue CLI 配置
+├── nitro.config.ts          # Nitro 配置（node preset）
+├── uno.config.ts            # UnoCSS 配置
+├── vite.config.ts           # Vite 配置
+└── vitest.config.ts         # Vitest 配置
 ```
 
-## 🔧 配置说明
+## 🧭 核心用法
 
-### 路径别名
+### 文件路由与布局
 
-```typescript
-// ~ 指向 src 目录
-import { something } from '~/utils'
+`src/pages` 下的文件路径即路由路径；通过 `definePage` 声明页面元信息：
+
+```ts
+definePage({
+  meta: {
+    layout: 'default', // 使用 src/layouts/default.vue
+    title: 'HOME', // 页面标题
+    icon: 'i-mage-home', // 页面图标
+    keepAlive: true, // 是否缓存
+  },
+})
 ```
 
-### 开发服务器配置
+> 需要嵌套菜单时，可在 `meta` 中追加 `parent: { title: 'GROUP', icon: 'i-mage-dashboard-check' }`。
 
-```typescript
-// config/index.ts
-export const DEV_PORT = 5678 // 前端开发端口
-export const SERVER_PORT = 5633 // 后端 API 端口
-export const API_BASE_PREFIX = '/api' // API 路径前缀
-```
+- `src/layouts/default.vue`：带顶部导航的默认布局。
+- `src/layouts/blank.vue`：无导航的空白布局。
+- 顶部导航定义在 `BaseLayout.vue`，标题通过 `GLOBAL.MENU.*` 国际化。
 
 ### 自动导入
 
-项目配置了组件和 API 的自动导入，无需手动 import：
+以下内容无需手写 `import`：
 
-- Vue API（ref、reactive、computed 等）
-- Vue Router API
-- Pinia API
-- VueUse API
-- `src/composables/*` 导出自动导入
-- `src/stores/*` 导出自动导入
-- `src/components/**/*.{vue,md}` 组件自动导入
+- Vue、Vue Router、Pinia、VueUse、Vue I18n、`@unhead/vue` 的 API
+- `await-to-js` 的 `to`
+- `src/composables/*`、`src/stores/*` 的导出
+- `src/components/**/*.{vue,md}` 组件
 
-### 主题定制
+配置见 [plugins/auto-import.ts](https://github.com/oiij/vue-starter/blob/main/plugins/auto-import.ts) 与 [plugins/components.ts](https://github.com/oiij/vue-starter/blob/main/plugins/components.ts)。
 
-UnoCSS 配置文件：`uno.config.ts`
+### 路径别名
+
+`~` 指向 `src` 目录：
+
+```ts
+import AppStore from '~/stores/appStore'
+import { get } from '~/utils/http'
+```
+
+### 状态管理
+
+Pinia 已开启 `persistedstate`（持久化）与 `pinia-undo`（撤销）。示例：`src/stores/appStore.ts` 管理语言、颜色模式等。
+
+```ts
+const { isDark, colorMode } = storeToRefs(useAppStore())
+isDark.value = true
+```
+
+### 请求
+
+```ts
+import { get, post } from '~/utils/http'
+
+const data = await get<{ message: string }>('/hello', { id: 1 })
+await post('/hello', { name: 'vue-starter' })
+```
+
+请求自动携带 `/api` 前缀，并内置 NProgress 与错误提示。
 
 ### 国际化
 
-支持多语言，配置文件位于 `src/locales/`
+文案位于 `src/locales/zh-CN.json` 与 `en-US.json`，在组件中使用：
 
-## 🎨 UI 组件
+```vue
+<script setup lang="ts">
+const { t } = useI18n()
+</script>
 
-项目使用 Naive UI 作为主要组件库，提供：
+<template>
+  <span>{{ t('GLOBAL.language') }}</span>
+</template>
+```
 
-- 丰富的组件集
-- 主题定制
-- TypeScript 支持
-- 按需加载
+### 主题
+
+`useAppStore()` 提供 `isDark`、`colorMode` 与 `preferredDark`，支持 `auto` / `light` / `dark` 并持久化。Naive UI 主题通过 `NConfigProviders` 注入，shadcn-vue 则跟随 `.dark` 类切换 CSS 变量。
+
+## 🎨 UI 与样式
+
+### Naive UI
+
+后台类组件默认使用 Naive UI，已配置 `NaiveUiResolver` 自动导入，直接写 `<NButton>`、`<NSelect>` 即可。全局主题与语言由 `App.vue` 中的 `NConfigProviders` 提供。
+
+### shadcn-vue
+
+项目已集成 [shadcn-vue](https://www.shadcn-vue.com/)，基于 `reka-ui` + UnoCSS（`unocss-preset-shadcn`），**不依赖 Tailwind**。
+
+```bash
+# 添加组件（生成到 src/components/ui）
+pnpm dlx shadcn-vue@latest add input
+```
+
+```vue
+<script setup lang="ts">
+import { Button } from '~/components/ui/button'
+import { Card, CardContent, CardHeader, CardTitle } from '~/components/ui/card'
+</script>
+
+<template>
+  <Card>
+    <CardHeader>
+      <CardTitle>Hello</CardTitle>
+    </CardHeader>
+    <CardContent>
+      <Button variant="outline">
+        Click me
+      </Button>
+    </CardContent>
+  </Card>
+</template>
+```
+
+约定：
+
+- 组件生成目录：`src/components/ui`，别名统一使用 `~`（见 `components.json`）。
+- 主题色：默认 `neutral`，可在 `uno.config.ts` 的 `presetShadcn` 中修改。
+- 类名合并：新版组件使用 `cn` 包；`src/lib/utils.ts` 保留以兼容旧模板组件。
+
+### UnoCSS
+
+使用 Tailwind 兼容的原子类（`presetWind4`），并提供常用 shortcuts：
+
+| Shortcut          | 等价写法                                    |
+| ----------------- | ------------------------------------------- |
+| `wh-full`         | `w-full h-full`                             |
+| `flex-center`     | `flex justify-center items-center`          |
+| `flex-col-center` | `flex flex-col justify-center items-center` |
+| `i-flex-center`   | `inline-flex justify-center items-center`   |
+| `absolute-center` | 绝对定位居中                                |
+| `fixed-center`    | 固定定位居中                                |
+| `transition-base` | `transition-all duration-300 ease-in-out`   |
+
+更多规则见 [.agents/rules/unocss.md](https://github.com/oiij/vue-starter/blob/main/.agents/rules/unocss.md)。
+
+## 📜 脚本命令
+
+| 命令               | 说明                        |
+| ------------------ | --------------------------- |
+| `pnpm dev`         | 启动开发服务器（端口 5678） |
+| `pnpm build`       | 类型检查并构建生产版本      |
+| `pnpm preview`     | 本地预览构建产物            |
+| `pnpm lint`        | ESLint 检查                 |
+| `pnpm lint:fix`    | ESLint 自动修复             |
+| `pnpm type:check`  | vue-tsc 类型检查            |
+| `pnpm test`        | Vitest（默认 watch 模式）   |
+| `pnpm test --run`  | 单次运行测试                |
+| `pnpm cz`          | 交互式规范提交              |
+| `pnpm commit`      | pull + add + cz + push      |
+| `pnpm update:deps` | 使用 taze 更新依赖          |
+
+## 🌐 环境与代理
+
+```ts
+// config/index.ts
+export const DEV_PORT = 5678 // 前端开发端口
+export const SERVER_PORT = 5633 // 后端 API 端口
+export const API_BASE_PREFIX = '/api' // API 前缀
+export const DEV_PROXY = {
+  [API_BASE_PREFIX]: `http://127.0.0.1:${SERVER_PORT}/`,
+}
+```
 
 ## 🧪 测试
 
 ```bash
-# 运行测试
-pnpm test
-
-# 测试 UI
-pnpm test --ui
+pnpm test        # watch 模式
+pnpm test --run  # 单次运行
+pnpm test --ui   # 使用 Vitest UI
 ```
+
+测试环境为 `jsdom`，配置见 `vitest.config.ts`。
 
 ## 📦 构建与部署
 
-### 构建优化
+- 前端产物：`.output/public`（静态资源、PWA、sourcemap）
+- 服务端产物：`.output/server`（Nitro `node` preset）
+- 生产构建会移除 `console` / `debugger`，并注入版本号与 Git SHA
+- `vercel.json` 已配置构建命令，可直接接入 Vercel 或其他 Node 运行环境
 
-- Tree Shaking
-- 代码分割
-- 资源压缩
-- 生产环境自动移除 console/debugger
-- Sourcemap 支持
+## 🔄 代码规范与提交
 
-### Vercel 部署
-
-项目使用 Nitro 作为服务器引擎，支持 Vercel 部署：
-
-- 输出目录：`.vercel/output/static`
-- 自动适配 Vercel Serverless Functions
-
-### 版本标记
-
-自动注入构建版本信息和 Git SHA。
-
-## 🔄 Git 提交规范
-
-项目使用 commitlint + cz-git 进行提交规范管理：
+- **Lint**：ESLint 10 + `@antfu/eslint-config` + UnoCSS 插件
+- **类型**：TypeScript 严格模式；类型定义使用 `type` 而非 `interface`
+- **Vue**：Composition API + `<script setup>`；组件名使用 PascalCase
+- **提交**：commitlint + cz-git，提交前自动执行 `lint-staged` 与 `type:check`
 
 ```bash
-# 使用交互式提交
 pnpm cz
-
-# 或使用快捷命令
-pnpm commit
+# feat / fix / docs / style / refactor / perf / test / build / ci / chore
 ```
 
-提交类型：
+## ❓ FAQ
 
-- `feat`: 新功能
-- `fix`: 修复 bug
-- `docs`: 文档更新
-- `style`: 代码格式调整
-- `refactor`: 重构
-- `perf`: 性能优化
-- `test`: 测试相关
-- `chore`: 构建/工具链相关
+**为什么只能使用 pnpm？**
+`preinstall` 钩子通过 `only-allow pnpm` 限制，避免不同包管理器产生不一致的依赖树。
 
-## 📝 开发规范
+**端口被占用怎么办？**
+修改 `config/index.ts` 中的 `DEV_PORT` / `SERVER_PORT`，并同步调整后端服务端口。
 
-### TypeScript
+**如何新增一个页面？**
+在 `src/pages` 下新建 `.vue` 文件并添加 `definePage` 即可，路由会自动生成；如需出现在顶部导航，在 `src/layouts/BaseLayout.vue` 的 `navs` 中追加一项。
 
-- 严格模式
-- 类型定义使用 `type` 而非 `interface`（ESLint 规则强制）
-- 路径别名 `~` 指向 `src` 目录
+**shadcn-vue 组件样式不生效？**
+确认 `uno.config.ts` 中的 `presetShadcn` 与 `content.pipeline.include` 未被移除，并且项目根目录存在 `components.json`。
 
-### Vue
+## 📄 License
 
-- 使用 Composition API + `<script setup>`
-- 组件名使用 PascalCase
-- 遵循 Vue 3 最佳实践
-
-### 样式
-
-- 使用 UnoCSS 原子化 CSS
-- 支持 Less 预处理器
-- CSS Modules 支持
-
-## 🛠️ 浏览器支持
-
-- Chrome >= 87
-- Firefox >= 78
-- Safari >= 14
-- Edge >= 88
-
-## 📄 许可证
-
-[MIT](./LICENSE)
-
-## 👨‍💻 作者
-
-oiij
+[MIT](https://github.com/oiij/vue-starter/blob/main/LICENSE) © [oiij](https://github.com/oiij)
 
 ## 🔗 相关链接
 
-- [Vue 3](https://vuejs.org/)
-- [Vite](https://vitejs.dev/)
-- [UnoCSS](https://unocss.dev/)
-- [Naive UI](https://www.naiveui.com/)
-- [Pinia](https://pinia.vuejs.org/)
-- [Vue Router](https://router.vuejs.org/)
-- [Nitro](https://nitro.unjs.io/)
-
-## 🤝 贡献
-
-欢迎提交 Issue 和 Pull Request！
-
-## ⭐ Star History
-
-如果这个项目对你有帮助，请给一个 Star ⭐️
-
----
-
-由 ❤️ 创建
+- [Vue 3](https://vuejs.org/) · [Vite](https://vite.dev/) · [Vue Router](https://router.vuejs.org/) · [Pinia](https://pinia.vuejs.org/)
+- [UnoCSS](https://unocss.dev/) · [Naive UI](https://www.naiveui.com/) · [shadcn-vue](https://www.shadcn-vue.com/) · [reka-ui](https://reka-ui.com/)
+- [Vue I18n](https://vue-i18n.intlify.dev/) · [VueUse](https://vueuse.org/) · [Nitro](https://nitro.build/) · [Vitest](https://vitest.dev/)

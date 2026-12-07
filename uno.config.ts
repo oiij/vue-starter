@@ -4,6 +4,7 @@ import { presetAnimateCSS } from 'unocss-preset-animatecss'
 import { presetAnimations } from 'unocss-preset-animations'
 import { presetExtra } from 'unocss-preset-extra'
 import { presetScrollbar } from 'unocss-preset-scrollbar'
+import { presetShadcn } from 'unocss-preset-shadcn'
 import presetTheme from 'unocss-preset-theme'
 import { FileSystemIconLoader } from 'unplugin-icons/loaders'
 
@@ -52,8 +53,26 @@ export default defineConfig({
       },
     }),
     presetAnimations(),
+    presetShadcn(
+      {
+        color: 'neutral',
+      },
+      {
+        // shadcn-vue 基于 reka-ui
+        componentLibrary: 'reka',
+      },
+    ),
     presetAnimateCSS(),
   ],
+  content: {
+    pipeline: {
+      include: [
+        // shadcn-vue 组件的变体定义位于 .ts 文件中
+        /\.(vue|svelte|[jt]sx|mdx?|astro|elm|php|phtml|html)($|\?)/,
+        '(components|src)/**/*.{js,ts}',
+      ],
+    },
+  },
   transformers: [
     transformerDirectives(),
     transformerVariantGroup(),

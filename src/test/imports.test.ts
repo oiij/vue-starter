@@ -7,12 +7,12 @@ describe('import vue components', () => {
   })
 
   it('layout imports as expected', async () => {
-    const cmp = await import(`../layouts/DefaultLayout.vue`)
+    const cmp = await import(`../layouts/default.vue`)
     expect(cmp).toBeDefined()
   })
 
   it('dynamic imports as expected', async () => {
-    const name = 'Hello'
+    const name = 'RouterEntry'
     const cmp = await import(`../components/${name}.vue`)
     expect(cmp).toBeDefined()
   })
