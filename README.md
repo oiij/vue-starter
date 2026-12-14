@@ -19,15 +19,15 @@
 
 ---
 
-一个「拿来即用」的 Vue 3 项目模板：内置文件路由、自动导入、双 UI 方案、国际化、暗色主题、PWA 与 Nitro 服务端能力，让你把时间花在业务上，而不是配置上。
+一个「拿来即用」的 Vue 3 项目模板：内置文件路由、自动导入、多套 UI 方案、国际化、暗色主题、PWA 与 Nitro 服务端能力，让你把时间花在业务上，而不是配置上。
 
 ## ✨ 特性
 
 - **文件路由**：`src/pages` 下的文件自动生成路由，支持 `definePage` 声明布局、标题、图标、缓存与父子结构。
 - **自动导入**：Vue / Vue Router / Pinia / VueUse / Vue I18n 等 API，以及 `composables`、`stores`、`components` 全量自动导入。
-- **双 UI 方案**：Naive UI 负责后台类组件，shadcn-vue（reka-ui）负责可自由定制的原子组件。
+- **多套 UI 方案**：Naive UI 负责后台类组件，shadcn-vue（reka-ui）负责可定制的原子组件，beui-vue 提供基于 motion-v 的动效组件。
 - **UnoCSS**：Tailwind 兼容写法 + 属性化 + 图标 + 排版 + 动画预设，附带常用 shortcuts。
-- **主题与暗色模式**：跟随系统 / 浅色 / 深色三种模式，状态持久化，Naive UI 与 shadcn-vue 主题同步。
+- **主题与暗色模式**：跟随系统 / 浅色 / 深色三种模式，状态持久化，Naive UI、shadcn-vue 与 beui-vue 主题同步。
 - **国际化**：`vue-i18n` + `@oiij/auto-i18n`，语言自动识别与切换。
 - **请求封装**：基于 Axios 的 `get` / `post`，内置 NProgress 与错误提示。
 - **工程化**：ESLint（@antfu）、TypeScript 严格模式、Vitest、lint-staged、commitlint、cz-git。
@@ -39,7 +39,7 @@
 | 分类         | 技术                                                                          |
 | ------------ | ----------------------------------------------------------------------------- |
 | 核心         | Vue 3.5 · Vite 8 · TypeScript 6 · Vue Router 5 · Pinia 4                      |
-| UI           | Naive UI 2 · shadcn-vue（reka-ui）· @oiij/naive-ui                            |
+| UI           | Naive UI 2 · shadcn-vue（reka-ui）· beui-vue（motion-v）· @oiij/naive-ui      |
 | 样式         | UnoCSS 66 · Less · PostCSS                                                    |
 | 国际化       | vue-i18n 11 · @oiij/auto-i18n                                                 |
 | 请求与工具   | Axios · @vueuse/core · es-toolkit · await-to-js · notivue · @yusufceng1z/ding |
@@ -78,6 +78,7 @@ vue-starter/
 ├── src/
 │   ├── assets/              # 样式、图标、图片
 │   ├── components/          # 全局组件（自动导入）
+│   │   ├── beui/            # beui-vue 动效组件（registry 复制）
 │   │   └── ui/              # shadcn-vue 组件
 │   ├── composables/         # 组合式函数（自动导入）
 │   ├── layouts/             # 布局组件（vite-plugin-vue-layouts）
@@ -136,13 +137,13 @@ definePage({
 `~` 指向 `src` 目录：
 
 ```ts
-import AppStore from '~/stores/appStore'
+import AppStore from '~/stores/app-store'
 import { get } from '~/utils/http'
 ```
 
 ### 状态管理
 
-Pinia 已开启 `persistedstate`（持久化）与 `pinia-undo`（撤销）。示例：`src/stores/appStore.ts` 管理语言、颜色模式等。
+Pinia 已开启 `persistedstate`（持久化）与 `pinia-undo`（撤销）。示例：`src/stores/app-store.ts` 管理语言、颜色模式等。
 
 ```ts
 const { isDark, colorMode } = storeToRefs(useAppStore())
@@ -219,6 +220,46 @@ import { Card, CardContent, CardHeader, CardTitle } from '~/components/ui/card'
 - 主题色：默认 `neutral`，可在 `uno.config.ts` 的 `presetShadcn` 中修改。
 - 类名合并：新版组件使用 `cn` 包；`src/lib/utils.ts` 保留以兼容旧模板组件。
 
+### beui-vue
+
+[beui-vue](https://beui.stickerwu.net/) 是基于 motion-v 的 Vue 3 动效组件库，支持通过 shadcn-vue CLI 按需复制源码，组件与样式全部归项目所有。
+
+```bash
+# 添加组件（生成到 src/components/beui）
+pnpm dlx shadcn-vue@latest add @beui-vue/button-base
+pnpm dlx shadcn-vue@latest add @beui-vue/button-magnetic
+```
+
+在 `src/assets/index.ts` 中加载一次共享样式：
+
+```ts
+import '~/components/beui/styles.css'
+```
+
+```vue
+<script setup lang="ts">
+import MagneticButton from '~/components/beui/actions/MagneticButton.vue'
+import ButtonBase from '~/components/beui/ButtonBase.vue'
+</script>
+
+<template>
+  <MagneticButton ripple>
+    磁吸按钮
+  </MagneticButton>
+  <ButtonBase variant="outline">
+    ButtonBase
+  </ButtonBase>
+</template>
+```
+
+约定：
+
+- 组件位于 `src/components/beui`，请保持该目录完整（组件共用 `core`、`sounds` 等文件）。
+- `src/components/beui` 已排除在 ESLint 之外，避免自动修复改写第三方组件源码。
+- 复制来的组件已加 `@ts-nocheck`，避免 motion-v 的类型拖慢 `vue-tsc`；重新执行 `add` 覆盖后需补回。
+- 使用 `.dark` 切换暗色主题，与 shadcn-vue 保持一致。
+- 也可以直接安装 npm 包 `beui-vue` 并引入 `beui-vue/style.css`，但会包含全部组件的样式。
+
 ### UnoCSS
 
 使用 Tailwind 兼容的原子类（`presetWind4`），并提供常用 shortcuts：
@@ -233,7 +274,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '~/components/ui/card'
 | `fixed-center`    | 固定定位居中                                |
 | `transition-base` | `transition-all duration-300 ease-in-out`   |
 
-更多规则见 [.agents/rules/unocss.md](https://github.com/oiij/vue-starter/blob/main/.agents/rules/unocss.md)。
+更多约定见 [AGENTS.md](./AGENTS.md)。
 
 ## 📜 脚本命令
 
@@ -241,6 +282,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '~/components/ui/card'
 | ------------------ | --------------------------- |
 | `pnpm dev`         | 启动开发服务器（端口 5678） |
 | `pnpm build`       | 类型检查并构建生产版本      |
+| `pnpm analyze`     | 构建并生成包体积分析报告    |
 | `pnpm preview`     | 本地预览构建产物            |
 | `pnpm lint`        | ESLint 检查                 |
 | `pnpm lint:fix`    | ESLint 自动修复             |
@@ -313,5 +355,5 @@ pnpm cz
 ## 🔗 相关链接
 
 - [Vue 3](https://vuejs.org/) · [Vite](https://vite.dev/) · [Vue Router](https://router.vuejs.org/) · [Pinia](https://pinia.vuejs.org/)
-- [UnoCSS](https://unocss.dev/) · [Naive UI](https://www.naiveui.com/) · [shadcn-vue](https://www.shadcn-vue.com/) · [reka-ui](https://reka-ui.com/)
+- [UnoCSS](https://unocss.dev/) · [Naive UI](https://www.naiveui.com/) · [shadcn-vue](https://www.shadcn-vue.com/) · [reka-ui](https://reka-ui.com/) · [beui-vue](https://beui.stickerwu.net/)
 - [Vue I18n](https://vue-i18n.intlify.dev/) · [VueUse](https://vueuse.org/) · [Nitro](https://nitro.build/) · [Vitest](https://vitest.dev/)

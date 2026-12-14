@@ -1,5 +1,7 @@
 <script setup lang='ts'>
 import { toast } from '@yusufceng1z/ding'
+import MagneticButton from '~/components/beui/actions/MagneticButton.vue'
+import ButtonBase from '~/components/beui/ButtonBase.vue'
 import { Badge } from '~/components/ui/badge'
 import { Button } from '~/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '~/components/ui/card'
@@ -68,8 +70,8 @@ const features = [
   },
   {
     tag: 'UI',
-    title: '双 UI 方案',
-    description: 'Naive UI 负责企业级组件，shadcn-vue 提供可自由定制的原子组件。',
+    title: '多套 UI 方案',
+    description: 'Naive UI、shadcn-vue 与 beui-vue 动效组件，兼顾企业级与个性化场景。',
   },
   {
     tag: 'STYLE',
@@ -151,8 +153,28 @@ const commands = ['pnpm install', 'pnpm dev', 'pnpm build']
       </Card>
     </div>
 
+    <Card>
+      <CardHeader>
+        <div class="flex flex-wrap gap-2 items-center">
+          <CardTitle>beui-vue 动画组件</CardTitle>
+          <Badge variant="outline">
+            Motion
+          </Badge>
+        </div>
+        <CardDescription>基于 motion-v 的动效组件，兼容 shadcn-vue 主题与暗色模式。</CardDescription>
+      </CardHeader>
+      <CardContent class="flex flex-wrap gap-3 items-center">
+        <MagneticButton ripple @click="toast.success('MagneticButton')">
+          磁吸按钮
+        </MagneticButton>
+        <ButtonBase variant="outline" @click="toast.info('ButtonBase')">
+          ButtonBase
+        </ButtonBase>
+      </CardContent>
+    </Card>
+
     <footer class="text-xs text-muted-foreground flex flex-wrap gap-3 items-center justify-between">
-      <span>Vue 3 · Vite · UnoCSS · Naive UI · shadcn-vue</span>
+      <span>Vue 3 · Vite · UnoCSS · Naive UI · shadcn-vue · beui-vue</span>
       <Button variant="link" size="sm" @click="toast.info('在 src/pages 中新增页面即可扩展路由')">
         如何扩展？
       </Button>

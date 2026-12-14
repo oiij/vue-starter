@@ -22,6 +22,8 @@ export default antfu(
     },
     ignores: [
       '.agents',
+      'src/components/beui',
+      'src/components/ui',
     ],
   },
   {

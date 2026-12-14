@@ -16,6 +16,8 @@
       "@intlify/unplugin-vue-i18n/messages",
       "unplugin-info/client"
     ],
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
     "plugins": [
       { "name": "@dxup/unimport" }
     ]

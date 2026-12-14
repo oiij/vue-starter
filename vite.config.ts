@@ -1,6 +1,4 @@
-import type { UserConfig } from 'vite'
 import { resolve } from 'node:path'
-import process from 'node:process'
 import { webUpdateNotice } from '@plugin-web-update-notification/vite'
 import vueJsx from '@vitejs/plugin-vue-jsx'
 import { nitro } from 'nitro/vite'
@@ -19,13 +17,13 @@ import virtual from 'vite-plugin-virtual'
 import VueDevTools from 'vite-plugin-vue-devtools'
 import Layouts from 'vite-plugin-vue-layouts'
 import WebfontDownload from 'vite-plugin-webfont-dl'
-import { DEV_PORT, DEV_PROXY } from './config'
-import { AutoImport, Components, Markdown, Pwa, SvgComponent, VueI18n, VueRouter } from './plugins'
-
-const DEBUG = !!process.env.VSCODE_DEBUG
+import { DEV_PORT, DEV_PROXY } from './config/index.ts'
+import { AutoImport, Components, Markdown, Pwa, SvgComponent, VueI18n, VueRouter } from './plugins/index.ts'
 
 // https://vitejs.dev/config/
-export default defineConfig(() => {
+export default defineConfig(({ mode }) => {
+  const analyze = mode === 'analyze'
+
   return {
     plugins: [
       VueRouter,
@@ -33,9 +31,7 @@ export default defineConfig(() => {
         include: [/\.vue$/, /\.md$/],
       }), // https://github.com/vitejs/vite-plugin-vue
       vueJsx(), // https://github.com/vitejs/vite-plugin-vue/blob/main/packages/plugin-vue-jsx/README.md
-      Unocss({
-
-      }), // https://github.com/antfu/unocss
+      Unocss(), // https://github.com/antfu/unocss
       Icons({ compiler: 'vue3' }), // https://github.com/antfu/unplugin-icons
       Layouts(), // https://github.com/JohnCampionJr/vite-plugin-vue-layouts
       VueDevTools(), // https://devtools-next.vuejs.org/
@@ -59,9 +55,13 @@ export default defineConfig(() => {
       Info(), // https://github.com/yjl9903/unplugin-info
       WebfontDownload(), // https://github.com/feat-agency/vite-plugin-webfont-dl
       TurboConsole(), // https://github.com/unplugin/unplugin-turbo-console
-      analyzer({
-        analyzerMode: 'static',
-      }), // https://github.com/nonzzz/vite-bundle-analyzer
+      ...(analyze
+        ? [
+            analyzer({
+              analyzerMode: 'static',
+            }),
+          ]
+        : []), // 仅在 pnpm analyze 时生成报告
       virtual({}), // https://github.com/patak-dev/vite-plugin-virtual
       nitro(), // https://nitro.build/
       AutoImport,
@@ -90,19 +90,29 @@ export default defineConfig(() => {
     },
     envPrefix: ['VITE_'],
     build: {
-      minify: DEBUG ? false : 'esbuild',
       sourcemap: true,
-      brotliSize: false,
-      chunkSizeWarningLimit: 2000,
-      terserOptions: {
-        compress: {
-          drop_console: true,
-          drop_debugger: true,
-        },
-      },
       assetsDir: 'static/assets',
-      rollupOptions: {
+      rolldownOptions: {
         output: {
+          codeSplitting: {
+            groups: [
+              {
+                name: 'vue',
+                test: /node_modules[\\/](?:vue|vue-router|pinia|vue-i18n|@vueuse|@intlify)[\\/]/,
+                priority: 3,
+              },
+              {
+                name: 'naive-ui',
+                test: /node_modules[\\/](?:naive-ui|@oiij[\\/]naive-ui)[\\/]/,
+                priority: 2,
+              },
+              {
+                name: 'motion',
+                test: /node_modules[\\/](?:motion-v|motion-dom|motion-utils|framer-motion)[\\/]/,
+                priority: 2,
+              },
+            ],
+          },
           chunkFileNames: 'static/js/[name]-[hash].js',
           entryFileNames: 'static/js/[name]-[hash].js',
           assetFileNames: 'static/[ext]/[name]-[hash].[ext]',
@@ -113,7 +123,7 @@ export default defineConfig(() => {
     },
     resolve: {
       alias: {
-        '~': resolve(__dirname, './src'),
+        '~': resolve(import.meta.dirname, './src'),
       },
     },
     css: {
@@ -127,5 +137,5 @@ export default defineConfig(() => {
         ],
       },
     },
-  } as UserConfig
+  }
 })

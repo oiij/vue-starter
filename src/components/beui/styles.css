@@ -1,0 +1,4 @@
+/* beui-vue shared styles. Import this file once in your app entry. */
+@import './theme.css';
+@import './agents/agents.css';
+@import './blocks/blocks.css';
