@@ -24,7 +24,7 @@
     "awe": "pnpx are-we-esm",
     "nmi": "pnpx node-modules-inspector",
     "preinstall": "npx only-allow pnpm",
-    "postinstall": "npx simple-git-hooks"
+    "postinstall": "pnpm exec simple-git-hooks"
   },
   "dependencies": {
     "@internationalized/date": "^3.12.4",
