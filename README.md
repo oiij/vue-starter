@@ -74,7 +74,8 @@ vue-starter/
 ├── config/                  # 应用常量（端口、API 前缀、代理）
 ├── plugins/                 # Vite 插件配置（自动导入、组件、路由、PWA 等）
 ├── public/                  # 静态资源
-├── server/                  # Nitro API 路由
+├── server/
+│   └── routes/api/           # Nitro API 路由
 ├── src/
 │   ├── assets/              # 样式、图标、图片
 │   ├── components/          # 全局组件（自动导入）
@@ -317,10 +318,10 @@ pnpm test --ui   # 使用 Vitest UI
 
 ## 📦 构建与部署
 
-- 前端产物：`.output/public`（静态资源、PWA、sourcemap）
-- 服务端产物：`.output/server`（Nitro `node` preset）
+- Node 部署产物：`.output/public`（静态资源）与 `.output/server`（Nitro `node` preset）
+- Vercel 部署使用 Nitro `vercel` preset，产物输出到 `.vercel/output`
 - 生产构建会移除 `console` / `debugger`，并注入版本号与 Git SHA
-- `vercel.json` 已配置构建命令，可直接接入 Vercel 或其他 Node 运行环境
+- Vercel 项目使用 **Nitro** Framework Preset；API 路由放在 `server/routes/api/`（Vercel 不支持 Nitro 顶层 `api/` 路由）
 
 ## 🔄 代码规范与提交
 

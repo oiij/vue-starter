@@ -1,4 +1,16 @@
 {
+  "HOME": {
+    "api": {
+      "title": "API 连通性",
+      "description": "通过 Nitro API 获取当前访问的 IP 地址和地区。",
+      "loading": "正在获取访问信息…",
+      "success": "连接正常",
+      "error": "连接失败",
+      "ip": "IP 地址",
+      "city": "地区",
+      "retry": "重试"
+    }
+  },
   "GLOBAL": {
     "MENU": {
       "HOME": "首页",

@@ -1,4 +1,16 @@
 {
+  "HOME": {
+    "api": {
+      "title": "API Status",
+      "description": "Get the current visitor IP address and location from the Nitro API.",
+      "loading": "Loading visitor information…",
+      "success": "Connected",
+      "error": "Connection failed",
+      "ip": "IP address",
+      "city": "Location",
+      "retry": "Retry"
+    }
+  },
   "GLOBAL": {
     "MENU": {
       "HOME": "Home",

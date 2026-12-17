@@ -5,6 +5,7 @@ import ButtonBase from '~/components/beui/ButtonBase.vue'
 import { Badge } from '~/components/ui/badge'
 import { Button } from '~/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '~/components/ui/card'
+import { get } from '~/utils/http'
 import { APP_DESCRIPTION, APP_NAME } from '../../config'
 
 defineOptions({
@@ -23,6 +24,35 @@ useHead({
 
 const { t } = useI18n()
 const { isDark, colorMode, language } = storeToRefs(useAppStore())
+
+type ApiInfo = {
+  ip: string
+  city: string
+}
+
+const apiInfo = shallowRef<ApiInfo | null>(null)
+const apiStatus = shallowRef<'loading' | 'success' | 'error'>('loading')
+const apiError = shallowRef('')
+
+async function loadApiInfo() {
+  apiStatus.value = 'loading'
+  apiError.value = ''
+
+  try {
+    apiInfo.value = await get<ApiInfo>('/hello')
+    apiStatus.value = 'success'
+  }
+  catch (error) {
+    apiStatus.value = 'error'
+    apiError.value = error instanceof Error && error.message
+      ? error.message
+      : t('HOME.api.error')
+  }
+}
+
+onMounted(() => {
+  void loadApiInfo()
+})
 
 function toggleDark() {
   isDark.value = !isDark.value
@@ -98,6 +128,40 @@ const commands = ['pnpm install', 'pnpm dev', 'pnpm build']
         {{ APP_DESCRIPTION }}
       </p>
     </header>
+
+    <Card>
+      <CardHeader>
+        <div class="flex flex-wrap gap-3 items-center justify-between">
+          <div class="flex-col gap-1">
+            <CardTitle>{{ t('HOME.api.title') }}</CardTitle>
+            <CardDescription>{{ t('HOME.api.description') }}</CardDescription>
+          </div>
+          <Badge :variant="apiStatus === 'error' ? 'destructive' : apiStatus === 'success' ? 'default' : 'secondary'">
+            {{ t(`HOME.api.${apiStatus}`) }}
+          </Badge>
+        </div>
+      </CardHeader>
+      <CardContent>
+        <div v-if="apiStatus === 'success' && apiInfo" class="gap-4 grid sm:grid-cols-2">
+          <div class="flex-col gap-1">
+            <span class="text-sm text-muted-foreground">{{ t('HOME.api.ip') }}</span>
+            <span class="font-mono">{{ apiInfo.ip }}</span>
+          </div>
+          <div class="flex-col gap-1">
+            <span class="text-sm text-muted-foreground">{{ t('HOME.api.city') }}</span>
+            <span>{{ apiInfo.city }}</span>
+          </div>
+        </div>
+        <div v-else class="flex flex-wrap gap-3 items-center" aria-live="polite">
+          <p class="text-sm text-muted-foreground">
+            {{ apiStatus === 'error' ? apiError : t('HOME.api.loading') }}
+          </p>
+          <Button v-if="apiStatus === 'error'" variant="outline" size="sm" @click="loadApiInfo">
+            {{ t('HOME.api.retry') }}
+          </Button>
+        </div>
+      </CardContent>
+    </Card>
 
     <div class="gap-4 grid sm:grid-cols-2">
       <Card v-for="feature in features" :key="feature.tag">
